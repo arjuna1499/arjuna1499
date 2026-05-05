@@ -1,0 +1,1526 @@
+-----------------------------------------------------------------------------------------------------------------------
+      name:  <unnamed>
+       log:  C:\Users\Arjun\Desktop\RESEARCH PAPER.log
+  log type:  text
+ opened on:  17 Nov 2020, 00:34:08
+
+. *Rename variables to provide clarity 
+. rename populationtotalsppoptotl labortotpop
+
+. rename schoolenrollmentsecondarygrossse edusecschlenrollgross
+
+. rename grosscapitalformationcurrentusne grscapformc
+
+. rename grscapformc grscapform
+
+. rename electricpowerconsumptionkwhperca infastructureelecpwrconsptn
+
+. rename gdpcurrentusnygdpmktpcd gdptot
+
+. *log appropriate variables 
+. gen ln_gdp = ln(gdp)
+(3,381 missing values generated)
+
+. gen ln_infastructureelecpwrconsptn = ln(infastructureelecpwrconsptn)
+(7,350 missing values generated)
+
+. gen ln_pop = ln(labortotpop)
+(331 missing values generated)
+
+. gen ln_grscapform = ln(grscapform)
+(5,448 missing values generated)
+
+. *descriptive statistics 
+. sum
+
+    Variable |        Obs        Mean    Std. Dev.       Min        Max
+-------------+---------------------------------------------------------
+ countryname |          0
+ countrycode |          0
+        time |     13,237        1990    17.60748       1960       2020
+    timecode |          0
+      gdptot |      9,861    1.74e+11    9.28e+11    8824448   2.14e+13
+-------------+---------------------------------------------------------
+  grscapform |      7,835    5.25e+10    2.59e+11  -2.00e+09   6.09e+12
+edusecschl~s |      6,431    65.37225    34.08835          0   166.1359
+infastruct~n |      5,892    3183.338    4448.758   5.757766   54799.18
+ labortotpop |     12,911    2.43e+07    1.02e+08       3893   1.40e+09
+urbanlanda~2 |        537     20204.1     71533.3          0   802053.6
+-------------+---------------------------------------------------------
+      ln_gdp |      9,861    22.87457    2.525209   15.99304   30.69321
+ln_infastr~n |      5,892    7.081057    1.664754    1.75055   10.91143
+      ln_pop |     12,911    14.76669    2.439665   8.266935   21.05811
+ln_grscapf~m |      7,794    21.85916    2.511654   13.45882   29.43685
+
+. *OLS regression #1: Regress all iv's on DV while accounting for heteroskedasticity. (No interaction or fixed effects)
+. reg ln_gdp ln_pop ln_grscapform edusecschlenrollgross ln_infastructureelecpwrconsptn, robust
+
+Linear regression                               Number of obs     =      3,665
+                                                F(4, 3660)        =   40959.96
+                                                Prob > F          =     0.0000
+                                                R-squared         =     0.9802
+                                                Root MSE          =     .28053
+
+------------------------------------------------------------------------------------------------
+                               |               Robust
+                        ln_gdp |      Coef.   Std. Err.      t    P>|t|     [95% Conf. Interval]
+-------------------------------+----------------------------------------------------------------
+                        ln_pop |   .1480288   .0103206    14.34   0.000     .1277942    .1682635
+                 ln_grscapform |   .8375853   .0101936    82.17   0.000     .8175995     .857571
+         edusecschlenrollgross |   .0023895   .0003154     7.58   0.000     .0017711    .0030079
+ln_infastructureelecpwrconsptn |   .0847521   .0090073     9.41   0.000     .0670922     .102412
+                         _cons |   1.988782    .066491    29.91   0.000     1.858419    2.119145
+------------------------------------------------------------------------------------------------
+
+. *OLS regression #1: VIF test for multicolinearity
+. vif
+
+    Variable |       VIF       1/VIF  
+-------------+----------------------
+ln_grscapf~m |      6.48    0.154309
+ln_infastr~n |      5.69    0.175680
+      ln_pop |      5.02    0.199123
+edusecschl~s |      3.72    0.268968
+-------------+----------------------
+    Mean VIF |      5.23
+
+. *OLS regression #2: Regress all iv's on DV while accounting for fixed effect. (Time and entity)
+. xi: reg ln_gdp ln_pop ln_grscapform edusecschlenrollgross ln_infastructureelecpwrconsptn i.time i.countryname, robust
+i.time            _Itime_1960-2020    (naturally coded; _Itime_1960 omitted)
+i.countryname     _Icountryna_1-219   (_Icountryna_1 for co~me==Afghanistan omitted)
+note: _Itime_1961 omitted because of collinearity
+note: _Itime_1962 omitted because of collinearity
+note: _Itime_1963 omitted because of collinearity
+note: _Itime_1964 omitted because of collinearity
+note: _Itime_1965 omitted because of collinearity
+note: _Itime_1966 omitted because of collinearity
+note: _Itime_1967 omitted because of collinearity
+note: _Itime_1968 omitted because of collinearity
+note: _Itime_1969 omitted because of collinearity
+note: _Itime_1970 omitted because of collinearity
+note: _Itime_2015 omitted because of collinearity
+note: _Itime_2016 omitted because of collinearity
+note: _Itime_2017 omitted because of collinearity
+note: _Itime_2018 omitted because of collinearity
+note: _Itime_2019 omitted because of collinearity
+note: _Itime_2020 omitted because of collinearity
+note: _Icountryna_4 omitted because of collinearity
+note: _Icountryna_5 omitted because of collinearity
+note: _Icountryna_7 omitted because of collinearity
+note: _Icountryna_10 omitted because of collinearity
+note: _Icountryna_14 omitted because of collinearity
+note: _Icountryna_17 omitted because of collinearity
+note: _Icountryna_20 omitted because of collinearity
+note: _Icountryna_22 omitted because of collinearity
+note: _Icountryna_23 omitted because of collinearity
+note: _Icountryna_25 omitted because of collinearity
+note: _Icountryna_28 omitted because of collinearity
+note: _Icountryna_31 omitted because of collinearity
+note: _Icountryna_32 omitted because of collinearity
+note: _Icountryna_33 omitted because of collinearity
+note: _Icountryna_37 omitted because of collinearity
+note: _Icountryna_38 omitted because of collinearity
+note: _Icountryna_39 omitted because of collinearity
+note: _Icountryna_40 omitted because of collinearity
+note: _Icountryna_44 omitted because of collinearity
+note: _Icountryna_51 omitted because of collinearity
+note: _Icountryna_54 omitted because of collinearity
+note: _Icountryna_56 omitted because of collinearity
+note: _Icountryna_57 omitted because of collinearity
+note: _Icountryna_62 omitted because of collinearity
+note: _Icountryna_65 omitted because of collinearity
+note: _Icountryna_67 omitted because of collinearity
+note: _Icountryna_68 omitted because of collinearity
+note: _Icountryna_71 omitted because of collinearity
+note: _Icountryna_73 omitted because of collinearity
+note: _Icountryna_77 omitted because of collinearity
+note: _Icountryna_79 omitted because of collinearity
+note: _Icountryna_80 omitted because of collinearity
+note: _Icountryna_81 omitted because of collinearity
+note: _Icountryna_83 omitted because of collinearity
+note: _Icountryna_84 omitted because of collinearity
+note: _Icountryna_85 omitted because of collinearity
+note: _Icountryna_86 omitted because of collinearity
+note: _Icountryna_96 omitted because of collinearity
+note: _Icountryna_100 omitted because of collinearity
+note: _Icountryna_104 omitted because of collinearity
+note: _Icountryna_105 omitted because of collinearity
+note: _Icountryna_107 omitted because of collinearity
+note: _Icountryna_110 omitted because of collinearity
+note: _Icountryna_111 omitted because of collinearity
+note: _Icountryna_113 omitted because of collinearity
+note: _Icountryna_114 omitted because of collinearity
+note: _Icountryna_115 omitted because of collinearity
+note: _Icountryna_117 omitted because of collinearity
+note: _Icountryna_120 omitted because of collinearity
+note: _Icountryna_121 omitted because of collinearity
+note: _Icountryna_122 omitted because of collinearity
+note: _Icountryna_124 omitted because of collinearity
+note: _Icountryna_125 omitted because of collinearity
+note: _Icountryna_127 omitted because of collinearity
+note: _Icountryna_128 omitted because of collinearity
+note: _Icountryna_131 omitted because of collinearity
+note: _Icountryna_133 omitted because of collinearity
+note: _Icountryna_140 omitted because of collinearity
+note: _Icountryna_143 omitted because of collinearity
+note: _Icountryna_149 omitted because of collinearity
+note: _Icountryna_153 omitted because of collinearity
+note: _Icountryna_155 omitted because of collinearity
+note: _Icountryna_161 omitted because of collinearity
+note: _Icountryna_165 omitted because of collinearity
+note: _Icountryna_166 omitted because of collinearity
+note: _Icountryna_167 omitted because of collinearity
+note: _Icountryna_168 omitted because of collinearity
+note: _Icountryna_172 omitted because of collinearity
+note: _Icountryna_173 omitted because of collinearity
+note: _Icountryna_174 omitted because of collinearity
+note: _Icountryna_175 omitted because of collinearity
+note: _Icountryna_178 omitted because of collinearity
+note: _Icountryna_179 omitted because of collinearity
+note: _Icountryna_181 omitted because of collinearity
+note: _Icountryna_184 omitted because of collinearity
+note: _Icountryna_185 omitted because of collinearity
+note: _Icountryna_186 omitted because of collinearity
+note: _Icountryna_187 omitted because of collinearity
+note: _Icountryna_189 omitted because of collinearity
+note: _Icountryna_196 omitted because of collinearity
+note: _Icountryna_198 omitted because of collinearity
+note: _Icountryna_199 omitted because of collinearity
+note: _Icountryna_202 omitted because of collinearity
+note: _Icountryna_203 omitted because of collinearity
+note: _Icountryna_204 omitted because of collinearity
+note: _Icountryna_205 omitted because of collinearity
+note: _Icountryna_207 omitted because of collinearity
+note: _Icountryna_212 omitted because of collinearity
+note: _Icountryna_215 omitted because of collinearity
+note: _Icountryna_216 omitted because of collinearity
+note: _Icountryna_217 omitted because of collinearity
+note: _Icountryna_218 omitted because of collinearity
+
+Linear regression                               Number of obs     =      3,665
+                                                F(174, 3490)      =    7281.33
+                                                Prob > F          =     0.0000
+                                                R-squared         =     0.9942
+                                                Root MSE          =     .15563
+
+------------------------------------------------------------------------------------------------
+                               |               Robust
+                        ln_gdp |      Coef.   Std. Err.      t    P>|t|     [95% Conf. Interval]
+-------------------------------+----------------------------------------------------------------
+                        ln_pop |  -.1072481   .0266092    -4.03   0.000    -.1594194   -.0550769
+                 ln_grscapform |   .4996799   .0149243    33.48   0.000     .4704187    .5289412
+         edusecschlenrollgross |   .0009601   .0003077     3.12   0.002     .0003568    .0015635
+ln_infastructureelecpwrconsptn |   .1375546     .01606     8.57   0.000     .1060666    .1690426
+                   _Itime_1961 |          0  (omitted)
+                   _Itime_1962 |          0  (omitted)
+                   _Itime_1963 |          0  (omitted)
+                   _Itime_1964 |          0  (omitted)
+                   _Itime_1965 |          0  (omitted)
+                   _Itime_1966 |          0  (omitted)
+                   _Itime_1967 |          0  (omitted)
+                   _Itime_1968 |          0  (omitted)
+                   _Itime_1969 |          0  (omitted)
+                   _Itime_1970 |          0  (omitted)
+                   _Itime_1971 |   .0977459   .0359401     2.72   0.007     .0272801    .1682116
+                   _Itime_1972 |   .1607749   .0362895     4.43   0.000     .0896241    .2319256
+                   _Itime_1973 |   .2493804   .0380452     6.55   0.000     .1747873    .3239735
+                   _Itime_1974 |   .3096187   .0373494     8.29   0.000     .2363899    .3828475
+                   _Itime_1975 |   .3461645   .0345791    10.01   0.000     .2783672    .4139617
+                   _Itime_1976 |    .395524   .0358379    11.04   0.000     .3252587    .4657893
+                   _Itime_1977 |   .4313762   .0364756    11.83   0.000     .3598605    .5028918
+                   _Itime_1978 |   .4893102    .037743    12.96   0.000     .4153095    .5633108
+                   _Itime_1979 |   .5902271   .0379353    15.56   0.000     .5158495    .6646047
+                   _Itime_1980 |     .66983   .0371603    18.03   0.000     .5969718    .7426881
+                   _Itime_1981 |   .6681144   .0381483    17.51   0.000     .5933192    .7429096
+                   _Itime_1982 |   .6824184   .0376408    18.13   0.000     .6086182    .7562186
+                   _Itime_1983 |   .7041246   .0385104    18.28   0.000     .6286193    .7796298
+                   _Itime_1984 |   .7087577   .0373676    18.97   0.000     .6354931    .7820223
+                   _Itime_1985 |   .7240966   .0377791    19.17   0.000     .6500253    .7981679
+                   _Itime_1986 |   .7698935   .0369409    20.84   0.000     .6974656    .8423214
+                   _Itime_1987 |   .8333991   .0373519    22.31   0.000     .7601654    .9066328
+                   _Itime_1988 |   .8581253   .0397182    21.61   0.000     .7802519    .9359986
+                   _Itime_1989 |   .8590242   .0413088    20.80   0.000     .7780323    .9400161
+                   _Itime_1990 |   .9354998   .0407114    22.98   0.000     .8556793     1.01532
+                   _Itime_1991 |   .9789513   .0418873    23.37   0.000     .8968253    1.061077
+                   _Itime_1992 |   .9927608   .0435075    22.82   0.000      .907458    1.078064
+                   _Itime_1993 |   .9782983   .0386766    25.29   0.000     .9024673    1.054129
+                   _Itime_1994 |   1.019714   .0417099    24.45   0.000     .9379353    1.101492
+                   _Itime_1995 |   1.060835   .0413284    25.67   0.000      .979805    1.141865
+                   _Itime_1996 |    1.09624   .0465789    23.54   0.000     1.004915    1.187564
+                   _Itime_1997 |   1.075637   .0399564    26.92   0.000     .9972968    1.153977
+                   _Itime_1998 |   1.060424   .0415871    25.50   0.000     .9788868    1.141962
+                   _Itime_1999 |   1.092191   .0410384    26.61   0.000     1.011729    1.172653
+                   _Itime_2000 |   1.086501   .0406838    26.71   0.000     1.006734    1.166267
+                   _Itime_2001 |   1.095145    .041285    26.53   0.000       1.0142    1.176091
+                   _Itime_2002 |   1.138897   .0410471    27.75   0.000     1.058418    1.219376
+                   _Itime_2003 |   1.202544   .0426584    28.19   0.000     1.118906    1.286182
+                   _Itime_2004 |   1.261046   .0439755    28.68   0.000     1.174825    1.347266
+                   _Itime_2005 |   1.308838   .0452181    28.94   0.000     1.220181    1.397494
+                   _Itime_2006 |    1.34678   .0468367    28.75   0.000      1.25495     1.43861
+                   _Itime_2007 |   1.408736   .0486936    28.93   0.000     1.313265    1.504207
+                   _Itime_2008 |   1.476793   .0506539    29.15   0.000     1.377479    1.576107
+                   _Itime_2009 |   1.513181   .0484577    31.23   0.000     1.418172    1.608189
+                   _Itime_2010 |   1.543594   .0489404    31.54   0.000      1.44764    1.639549
+                   _Itime_2011 |   1.591068   .0508934    31.26   0.000     1.491284    1.690852
+                   _Itime_2012 |   1.600931   .0512747    31.22   0.000       1.5004    1.701463
+                   _Itime_2013 |   1.628302    .052058    31.28   0.000     1.526235    1.730369
+                   _Itime_2014 |   1.640699   .0528415    31.05   0.000     1.537096    1.744303
+                   _Itime_2015 |          0  (omitted)
+                   _Itime_2016 |          0  (omitted)
+                   _Itime_2017 |          0  (omitted)
+                   _Itime_2018 |          0  (omitted)
+                   _Itime_2019 |          0  (omitted)
+                   _Itime_2020 |          0  (omitted)
+                 _Icountryna_2 |   .9428221   .0635901    14.83   0.000     .8181446      1.0675
+                 _Icountryna_3 |   2.675983   .1332307    20.09   0.000     2.414765    2.937201
+                 _Icountryna_4 |          0  (omitted)
+                 _Icountryna_5 |          0  (omitted)
+                 _Icountryna_6 |    2.31116   .1703316    13.57   0.000       1.9772    2.645119
+                 _Icountryna_7 |          0  (omitted)
+                 _Icountryna_8 |    3.31032   .1349599    24.53   0.000     3.045712    3.574928
+                 _Icountryna_9 |   .7791726   .0835533     9.33   0.000     .6153543    .9429909
+                _Icountryna_10 |          0  (omitted)
+                _Icountryna_11 |   3.175458   .1182914    26.84   0.000     2.943531    3.407385
+                _Icountryna_12 |    2.80516   .0966275    29.03   0.000     2.615707    2.994612
+                _Icountryna_13 |   1.328638   .2266251     5.86   0.000     .8843071    1.772969
+                _Icountryna_14 |          0  (omitted)
+                _Icountryna_15 |   .8416692   .0522206    16.12   0.000     .7392832    .9440552
+                _Icountryna_16 |   3.171327   .1809952    17.52   0.000     2.816459    3.526194
+                _Icountryna_17 |          0  (omitted)
+                _Icountryna_18 |   1.677518   .0923814    18.16   0.000     1.496391    1.858645
+                _Icountryna_19 |    2.97464   .1052575    28.26   0.000     2.768268    3.181013
+                _Icountryna_20 |          0  (omitted)
+                _Icountryna_21 |   1.717727   .1001507    17.15   0.000     1.521367    1.914087
+                _Icountryna_22 |          0  (omitted)
+                _Icountryna_23 |          0  (omitted)
+                _Icountryna_24 |   1.811252   .0929756    19.48   0.000      1.62896    1.993544
+                _Icountryna_25 |          0  (omitted)
+                _Icountryna_26 |   .9743069     .05823    16.73   0.000     .8601386    1.088475
+                _Icountryna_27 |    4.03559   .1788153    22.57   0.000     3.684997    4.386183
+                _Icountryna_28 |          0  (omitted)
+                _Icountryna_29 |   .8023924   .0615963    13.03   0.000      .681624    .9231608
+                _Icountryna_30 |   1.842511   .0999867    18.43   0.000     1.646473    2.038549
+                _Icountryna_31 |          0  (omitted)
+                _Icountryna_32 |          0  (omitted)
+                _Icountryna_33 |          0  (omitted)
+                _Icountryna_34 |   1.816334   .1194255    15.21   0.000     1.582183    2.050485
+                _Icountryna_35 |   2.129679   .1113645    19.12   0.000     1.911333    2.348025
+                _Icountryna_36 |   3.546919   .1288633    27.52   0.000     3.294264    3.799574
+                _Icountryna_37 |          0  (omitted)
+                _Icountryna_38 |          0  (omitted)
+                _Icountryna_39 |          0  (omitted)
+                _Icountryna_40 |          0  (omitted)
+                _Icountryna_41 |   2.644936    .109793    24.09   0.000     2.429671    2.860201
+                _Icountryna_42 |   4.235657    .235023    18.02   0.000     3.774861    4.696454
+                _Icountryna_43 |   2.980957   .1333256    22.36   0.000     2.719553    3.242361
+                _Icountryna_44 |          0  (omitted)
+                _Icountryna_45 |   2.350386   .1555393    15.11   0.000     2.045429    2.655343
+                _Icountryna_46 |   1.193733   .0816314    14.62   0.000     1.033683    1.353783
+                _Icountryna_47 |    1.60046   .0721793    22.17   0.000     1.458942    1.741978
+                _Icountryna_48 |   2.285611   .1095954    20.85   0.000     2.070734    2.500489
+                _Icountryna_49 |   1.867712   .0723259    25.82   0.000     1.725907    2.009517
+                _Icountryna_50 |   2.534513   .1019956    24.85   0.000     2.334535     2.73449
+                _Icountryna_51 |          0  (omitted)
+                _Icountryna_52 |   1.075716   .0586937    18.33   0.000     .9606381    1.190793
+                _Icountryna_53 |   2.284323   .0969015    23.57   0.000     2.094334    2.474312
+                _Icountryna_54 |          0  (omitted)
+                _Icountryna_55 |   2.766792   .0872749    31.70   0.000     2.595677    2.937907
+                _Icountryna_56 |          0  (omitted)
+                _Icountryna_57 |          0  (omitted)
+                _Icountryna_58 |   2.006043   .0917815    21.86   0.000     1.826092    2.185994
+                _Icountryna_59 |   2.317992   .1069442    21.67   0.000     2.108312    2.527671
+                _Icountryna_60 |   2.921781   .1487035    19.65   0.000     2.630226    3.213335
+                _Icountryna_61 |   1.811067   .0845313    21.42   0.000     1.645331    1.976803
+                _Icountryna_62 |          0  (omitted)
+                _Icountryna_63 |   .6488266   .0921827     7.04   0.000     .4680892    .8295641
+                _Icountryna_64 |   .9355552   .0496006    18.86   0.000      .838306    1.032804
+                _Icountryna_65 |          0  (omitted)
+                _Icountryna_66 |   2.301462   .1698685    13.55   0.000      1.96841    2.634513
+                _Icountryna_67 |          0  (omitted)
+                _Icountryna_68 |          0  (omitted)
+                _Icountryna_69 |   2.449171   .0839497    29.17   0.000     2.284575    2.613766
+                _Icountryna_70 |   4.082601   .1544037    26.44   0.000      3.77987    4.385332
+                _Icountryna_71 |          0  (omitted)
+                _Icountryna_72 |   1.071703   .0555424    19.30   0.000     .9628042    1.180602
+                _Icountryna_73 |          0  (omitted)
+                _Icountryna_74 |    1.11589   .0968545    11.52   0.000      .925993    1.305787
+                _Icountryna_75 |    4.26376   .1612711    26.44   0.000     3.947564    4.579955
+                _Icountryna_76 |   2.136294   .1282694    16.65   0.000     1.884803    2.387785
+                _Icountryna_77 |          0  (omitted)
+                _Icountryna_78 |   2.717892   .1030008    26.39   0.000     2.515944     2.91984
+                _Icountryna_79 |          0  (omitted)
+                _Icountryna_80 |          0  (omitted)
+                _Icountryna_81 |          0  (omitted)
+                _Icountryna_82 |   2.349338   .1030147    22.81   0.000     2.147362    2.551313
+                _Icountryna_83 |          0  (omitted)
+                _Icountryna_84 |          0  (omitted)
+                _Icountryna_85 |          0  (omitted)
+                _Icountryna_86 |          0  (omitted)
+                _Icountryna_87 |   1.672506   .0979909    17.07   0.000      1.48038    1.864631
+                _Icountryna_88 |   2.452377   .0907065    27.04   0.000     2.274534    2.630221
+                _Icountryna_89 |   2.325299    .095333    24.39   0.000     2.138385    2.512213
+                _Icountryna_90 |    .702447   .0522581    13.44   0.000     .5999874    .8049066
+                _Icountryna_91 |   4.231226   .2297588    18.42   0.000      3.78075    4.681701
+                _Icountryna_92 |   3.640329   .1886308    19.30   0.000     3.270491    4.010167
+                _Icountryna_93 |   2.996212   .1538828    19.47   0.000     2.694503    3.297922
+                _Icountryna_94 |   2.742029   .2637816    10.40   0.000     2.224847    3.259211
+                _Icountryna_95 |   2.329803   .0797323    29.22   0.000     2.173477     2.48613
+                _Icountryna_96 |          0  (omitted)
+                _Icountryna_97 |   2.448862   .0855444    28.63   0.000      2.28114    2.616584
+                _Icountryna_98 |   4.042223   .1529824    26.42   0.000     3.742279    4.342167
+                _Icountryna_99 |   1.356261   .0683502    19.84   0.000     1.222251    1.490271
+               _Icountryna_100 |          0  (omitted)
+               _Icountryna_101 |   1.435616    .078552    18.28   0.000     1.281604    1.589629
+               _Icountryna_102 |   2.180257   .1193015    18.28   0.000     1.946349    2.414164
+               _Icountryna_103 |   2.328526   .1290156    18.05   0.000     2.075572     2.58148
+               _Icountryna_104 |          0  (omitted)
+               _Icountryna_105 |          0  (omitted)
+               _Icountryna_106 |   3.233322   .1436922    22.50   0.000     2.951593    3.515052
+               _Icountryna_107 |          0  (omitted)
+               _Icountryna_108 |   2.106868   .0665356    31.67   0.000     1.976415    2.237321
+               _Icountryna_109 |   .7677935   .0810452     9.47   0.000     .6088927    .9266942
+               _Icountryna_110 |          0  (omitted)
+               _Icountryna_111 |          0  (omitted)
+               _Icountryna_112 |   1.272206   .0566858    22.44   0.000     1.161065    1.383346
+               _Icountryna_113 |          0  (omitted)
+               _Icountryna_114 |          0  (omitted)
+               _Icountryna_115 |          0  (omitted)
+               _Icountryna_116 |   2.102676   .1276193    16.48   0.000      1.85246    2.352892
+               _Icountryna_117 |          0  (omitted)
+               _Icountryna_118 |   1.580412   .0681841    23.18   0.000     1.446728    1.714097
+               _Icountryna_119 |    1.30663   .0483881    27.00   0.000     1.211758    1.401502
+               _Icountryna_120 |          0  (omitted)
+               _Icountryna_121 |          0  (omitted)
+               _Icountryna_122 |          0  (omitted)
+               _Icountryna_123 |   2.600521   .1177983    22.08   0.000      2.36956    2.831482
+               _Icountryna_124 |          0  (omitted)
+               _Icountryna_125 |          0  (omitted)
+               _Icountryna_126 |   .5821458   .0379863    15.33   0.000     .5076682    .6566234
+               _Icountryna_127 |          0  (omitted)
+               _Icountryna_128 |          0  (omitted)
+               _Icountryna_129 |   .9339355   .0459296    20.33   0.000      .843884    1.023987
+               _Icountryna_130 |   3.786888    .161924    23.39   0.000     3.469413    4.104364
+               _Icountryna_131 |          0  (omitted)
+               _Icountryna_132 |   .5762779   .0693802     8.31   0.000     .4402481    .7123077
+               _Icountryna_133 |          0  (omitted)
+               _Icountryna_134 |   .4591859   .0633427     7.25   0.000     .3349935    .5833783
+               _Icountryna_135 |   .1950265   .0491018     3.97   0.000     .0987553    .2912978
+               _Icountryna_136 |   2.545173   .1301878    19.55   0.000     2.289921    2.800425
+               _Icountryna_137 |    1.51485    .122445    12.37   0.000     1.274779    1.754921
+               _Icountryna_138 |   2.485477    .155737    15.96   0.000     2.180132    2.790822
+               _Icountryna_139 |   1.114201   .0528513    21.08   0.000     1.010578    1.217823
+               _Icountryna_140 |          0  (omitted)
+               _Icountryna_141 |   1.872545   .1342319    13.95   0.000     1.609364    2.135726
+               _Icountryna_142 |   3.331033   .1160911    28.69   0.000     3.103419    3.558646
+               _Icountryna_143 |          0  (omitted)
+               _Icountryna_144 |   2.152517   .0727079    29.60   0.000     2.009962    2.295071
+               _Icountryna_145 |    1.39578    .092371    15.11   0.000     1.214673    1.576887
+               _Icountryna_146 |    1.66284   .1262769    13.17   0.000     1.415256    1.910424
+               _Icountryna_147 |   3.399791    .193965    17.53   0.000     3.019495    3.780087
+               _Icountryna_148 |   .9206731   .0567764    16.22   0.000     .8093547    1.031991
+               _Icountryna_149 |          0  (omitted)
+               _Icountryna_150 |   2.444553   .0827151    29.55   0.000     2.282378    2.606727
+               _Icountryna_151 |   1.659063   .0643966    25.76   0.000     1.532804    1.785322
+               _Icountryna_152 |   3.261075     .16653    19.58   0.000     2.934569    3.587581
+               _Icountryna_153 |          0  (omitted)
+               _Icountryna_154 |   1.469958   .0725435    20.26   0.000     1.327726     1.61219
+               _Icountryna_155 |          0  (omitted)
+               _Icountryna_156 |   1.680249   .0789665    21.28   0.000     1.525423    1.835074
+               _Icountryna_157 |   2.648806   .1242583    21.32   0.000     2.405179    2.892432
+               _Icountryna_158 |   3.001004   .1519074    19.76   0.000     2.703167     3.29884
+               _Icountryna_159 |   3.119101   .1307407    23.86   0.000     2.862765    3.375437
+               _Icountryna_160 |   2.649055    .100766    26.29   0.000     2.451488    2.846621
+               _Icountryna_161 |          0  (omitted)
+               _Icountryna_162 |   1.143606   .0890556    12.84   0.000     .9689995    1.318212
+               _Icountryna_163 |   2.401723   .1155849    20.78   0.000     2.175102    2.628344
+               _Icountryna_164 |   3.674971   .1680941    21.86   0.000     3.345398    4.004544
+               _Icountryna_165 |          0  (omitted)
+               _Icountryna_166 |          0  (omitted)
+               _Icountryna_167 |          0  (omitted)
+               _Icountryna_168 |          0  (omitted)
+               _Icountryna_169 |   3.036184   .1511966    20.08   0.000     2.739741    3.332627
+               _Icountryna_170 |   1.971889   .1086329    18.15   0.000     1.758899     2.18488
+               _Icountryna_171 |   1.814347   .0864714    20.98   0.000     1.644807    1.983887
+               _Icountryna_172 |          0  (omitted)
+               _Icountryna_173 |          0  (omitted)
+               _Icountryna_174 |          0  (omitted)
+               _Icountryna_175 |          0  (omitted)
+               _Icountryna_176 |   1.910315   .0804424    23.75   0.000     1.752596    2.068034
+               _Icountryna_177 |   1.568364   .0548955    28.57   0.000     1.460733    1.675994
+               _Icountryna_178 |          0  (omitted)
+               _Icountryna_179 |          0  (omitted)
+               _Icountryna_180 |   3.055866   .1323199    23.09   0.000     2.796434    3.315298
+               _Icountryna_181 |          0  (omitted)
+               _Icountryna_182 |   3.608696   .1412397    25.55   0.000     3.331775    3.885617
+               _Icountryna_183 |   2.138477   .1260872    16.96   0.000     1.891265    2.385689
+               _Icountryna_184 |          0  (omitted)
+               _Icountryna_185 |          0  (omitted)
+               _Icountryna_186 |          0  (omitted)
+               _Icountryna_187 |          0  (omitted)
+               _Icountryna_188 |   2.446804    .143125    17.10   0.000     2.166187    2.727421
+               _Icountryna_189 |          0  (omitted)
+               _Icountryna_190 |   2.909354   .0993491    29.28   0.000     2.714566    3.104142
+               _Icountryna_191 |   2.948246   .0970537    30.38   0.000     2.757959    3.138534
+               _Icountryna_192 |   2.175538   .1075123    20.24   0.000     1.964745    2.386331
+               _Icountryna_193 |   .7267762   .0897715     8.10   0.000     .5507663     .902786
+               _Icountryna_194 |   2.068365    .149487    13.84   0.000     1.775275    2.361456
+               _Icountryna_195 |   2.996976   .1481152    20.23   0.000     2.706575    3.287377
+               _Icountryna_196 |          0  (omitted)
+               _Icountryna_197 |   1.187419   .0864495    13.74   0.000     1.017923    1.356916
+               _Icountryna_198 |          0  (omitted)
+               _Icountryna_199 |          0  (omitted)
+               _Icountryna_200 |   1.991322   .0954968    20.85   0.000     1.804087    2.178558
+               _Icountryna_201 |   3.418864   .1494893    22.87   0.000     3.125769    3.711959
+               _Icountryna_202 |          0  (omitted)
+               _Icountryna_203 |          0  (omitted)
+               _Icountryna_204 |          0  (omitted)
+               _Icountryna_205 |          0  (omitted)
+               _Icountryna_206 |   2.483383   .1333295    18.63   0.000     2.221972    2.744795
+               _Icountryna_207 |          0  (omitted)
+               _Icountryna_208 |   4.113252   .1523134    27.01   0.000      3.81462    4.411885
+               _Icountryna_209 |   5.030664   .1947006    25.84   0.000     4.648925    5.412402
+               _Icountryna_210 |   1.868239   .0721324    25.90   0.000     1.726813    2.009665
+               _Icountryna_211 |   1.843938    .124843    14.77   0.000     1.599166    2.088711
+               _Icountryna_212 |          0  (omitted)
+               _Icountryna_213 |   2.806294   .1204832    23.29   0.000     2.570069    3.042519
+               _Icountryna_214 |    2.50804   .1542422    16.26   0.000     2.205626    2.810454
+               _Icountryna_215 |          0  (omitted)
+               _Icountryna_216 |          0  (omitted)
+               _Icountryna_217 |          0  (omitted)
+               _Icountryna_218 |          0  (omitted)
+               _Icountryna_219 |   1.970152   .0958769    20.55   0.000     1.782171    2.158132
+                         _cons |   10.19155   .3893928    26.17   0.000     9.428085    10.95501
+------------------------------------------------------------------------------------------------
+
+. *OLS regression #3 OLS regression with interaction terms/VIF test (inclusion of time and entity fixed effects)
+. vif
+
+    Variable |       VIF       1/VIF  
+-------------+----------------------
+      ln_pop |    202.38    0.004941
+_Icountr~_42 |     62.73    0.015940
+ _Itime_2007 |     60.62    0.016496
+_Icountr~_91 |     60.33    0.016575
+ _Itime_2006 |     59.85    0.016707
+ _Itime_2005 |     59.65    0.016764
+ _Itime_2008 |     59.19    0.016895
+ _Itime_2002 |     59.16    0.016904
+ _Itime_2011 |     58.80    0.017007
+ _Itime_2010 |     58.66    0.017048
+ _Itime_2004 |     58.39    0.017127
+ _Itime_1999 |     58.38    0.017128
+ _Itime_2009 |     57.37    0.017429
+ _Itime_2000 |     57.37    0.017432
+ _Itime_2001 |     56.38    0.017736
+ _Itime_2003 |     55.00    0.018183
+ _Itime_2012 |     54.94    0.018200
+ _Itime_2014 |     54.08    0.018491
+ _Itime_2013 |     54.01    0.018516
+ _Itime_1994 |     50.43    0.019830
+ _Itime_1995 |     49.99    0.020003
+ _Itime_1993 |     48.22    0.020739
+ _Itime_1996 |     47.90    0.020877
+_Icountr~_92 |     47.35    0.021119
+ _Itime_1991 |     46.16    0.021662
+_Icountr~209 |     45.84    0.021814
+ _Itime_1992 |     45.12    0.022162
+ _Itime_1986 |     43.18    0.023157
+ _Itime_1984 |     43.10    0.023201
+ _Itime_1990 |     42.89    0.023313
+ _Itime_1998 |     42.74    0.023398
+ _Itime_1983 |     41.48    0.024111
+ _Itime_1987 |     41.08    0.024342
+ _Itime_1988 |     40.58    0.024641
+ _Itime_1985 |     40.45    0.024725
+ _Itime_1982 |     39.89    0.025069
+ _Itime_1981 |     39.88    0.025076
+ _Itime_1997 |     39.77    0.025144
+ _Itime_1980 |     39.32    0.025435
+_Icountr~130 |     39.10    0.025574
+ln_infastr~n |     38.85    0.025741
+ _Itime_1976 |     38.58    0.025917
+ _Itime_1989 |     38.44    0.026011
+ _Itime_1979 |     37.64    0.026565
+ _Itime_1977 |     37.56    0.026625
+ _Itime_1971 |     37.43    0.026719
+ _Itime_1978 |     36.54    0.027364
+ _Itime_1975 |     36.42    0.027455
+ _Itime_1972 |     35.82    0.027916
+ _Itime_1974 |     35.33    0.028304
+ _Itime_1973 |     35.30    0.028332
+_Icountr~_70 |     35.15    0.028448
+_Icountr~208 |     34.85    0.028693
+_Icountr~_98 |     34.81    0.028729
+_Icountr~152 |     33.30    0.030029
+_Icountr~158 |     32.54    0.030734
+_Icountr~106 |     32.03    0.031222
+_Icountr~195 |     31.74    0.031509
+_Icountr~201 |     31.55    0.031696
+_Icountr~182 |     31.47    0.031772
+_Icountr~_16 |     31.07    0.032188
+_Icountr~_60 |     30.93    0.032334
+ln_grscapf~m |     30.50    0.032787
+_Icountr~_43 |     27.31    0.036616
+_Icountry~_8 |     26.92    0.037141
+_Icountr~136 |     26.89    0.037183
+_Icountr~157 |     26.63    0.037553
+_Icountry~_3 |     26.02    0.038425
+_Icountr~147 |     25.74    0.038850
+_Icountr~_36 |     24.59    0.040672
+_Icountr~123 |     24.26    0.041226
+_Icountr~_93 |     23.86    0.041905
+_Icountr~142 |     22.70    0.044062
+_Icountr~213 |     22.20    0.045053
+_Icountr~_35 |     21.67    0.046138
+_Icountr~141 |     20.85    0.047960
+_Icountr~_75 |     20.77    0.048142
+_Icountr~164 |     20.53    0.048705
+_Icountr~_50 |     20.21    0.049474
+_Icountr~_19 |     20.04    0.049910
+_Icountr~_78 |     19.71    0.050746
+_Icountr~190 |     19.42    0.051492
+_Icountr~_41 |     19.39    0.051582
+_Icountr~103 |     19.24    0.051965
+_Icountr~_59 |     19.08    0.052422
+_Icountr~200 |     19.00    0.052630
+_Icountr~192 |     18.59    0.053801
+_Icountr~_82 |     18.25    0.054801
+_Icountr~160 |     17.61    0.056780
+_Icountr~_69 |     16.45    0.060800
+_Icountr~_76 |     15.96    0.062653
+_Icountr~150 |     15.80    0.063274
+_Icountr~170 |     15.56    0.064273
+_Icountr~183 |     15.53    0.064392
+_Icountr~_12 |     15.51    0.064458
+_Icountr~219 |     15.39    0.064977
+_Icountr~156 |     15.30    0.065349
+_Icountr~_97 |     15.05    0.066457
+_Icountr~191 |     14.81    0.067535
+_Icountr~_95 |     14.80    0.067548
+_Icountr~144 |     14.63    0.068375
+_Icountr~_30 |     14.38    0.069518
+_Icountr~_55 |     14.35    0.069702
+_Icountr~206 |     14.29    0.069998
+_Icountr~163 |     14.26    0.070121
+_Icountr~180 |     14.19    0.070471
+edusecschl~s |     14.12    0.070836
+_Icountr~159 |     13.73    0.072823
+_Icountr~197 |     13.60    0.073555
+_Icountr~210 |     13.50    0.074073
+_Icountr~_47 |     13.50    0.074075
+_Icountr~_61 |     13.31    0.075151
+_Icountr~_88 |     13.05    0.076652
+_Icountr~_58 |     12.98    0.077043
+_Icountr~145 |     12.59    0.079436
+_Icountr~154 |     12.35    0.080976
+_Icountr~101 |     12.13    0.082407
+_Icountr~137 |     12.12    0.082477
+_Icountr~_21 |     12.11    0.082569
+_Icountr~_53 |     11.34    0.088147
+_Icountr~151 |     11.34    0.088182
+_Icountr~211 |     10.97    0.091167
+_Icountr~108 |     10.82    0.092409
+_Icountr~188 |     10.67    0.093707
+_Icountr~_89 |     10.51    0.095126
+_Icountr~_90 |     10.41    0.096051
+_Icountry~_2 |      9.88    0.101237
+_Icountr~_99 |      9.87    0.101277
+_Icountr~_87 |      9.81    0.101977
+_Icountr~_46 |      9.81    0.101988
+_Icountr~126 |      9.75    0.102589
+_Icountr~_24 |      9.73    0.102750
+_Icountr~146 |      9.54    0.104848
+_Icountr~119 |      9.38    0.106639
+_Icountr~_52 |      9.32    0.107307
+_Icountr~_27 |      9.19    0.108785
+_Icountr~_48 |      9.06    0.110356
+_Icountr~129 |      8.96    0.111566
+_Icountr~_45 |      8.92    0.112078
+_Icountr~_15 |      8.30    0.120534
+_Icountr~176 |      8.26    0.121006
+_Icountr~109 |      8.11    0.123289
+_Icountr~_18 |      7.53    0.132787
+_Icountr~194 |      7.37    0.135776
+_Icountr~193 |      7.27    0.137643
+_Icountr~177 |      7.24    0.138143
+_Icountr~_74 |      7.12    0.140363
+_Icountr~102 |      7.12    0.140449
+_Icountr~_26 |      6.95    0.143875
+_Icountr~_49 |      6.91    0.144732
+_Icountr~_72 |      6.86    0.145706
+_Icountr~_63 |      6.79    0.147221
+_Icountr~118 |      6.70    0.149240
+_Icountr~171 |      6.66    0.150069
+_Icountry~_9 |      6.62    0.150999
+_Icountr~_34 |      6.38    0.156665
+_Icountr~134 |      6.29    0.158929
+_Icountr~112 |      6.14    0.162874
+_Icountr~132 |      6.10    0.163866
+_Icountr~148 |      5.87    0.170454
+_Icountr~_64 |      5.75    0.173846
+_Icountr~_29 |      5.39    0.185578
+_Icountry~_6 |      5.20    0.192160
+_Icountr~139 |      5.15    0.194341
+_Icountr~_11 |      4.36    0.229486
+_Icountr~138 |      4.05    0.246925
+_Icountr~162 |      3.81    0.262613
+_Icountr~_13 |      3.65    0.273881
+_Icountr~169 |      3.12    0.320372
+_Icountr~_66 |      2.89    0.346310
+_Icountr~214 |      2.73    0.366760
+_Icountr~135 |      2.64    0.378807
+_Icountr~116 |      2.36    0.423776
+_Icountr~_94 |      2.15    0.464715
+-------------+----------------------
+    Mean VIF |     25.03
+
+. xi: reg ln_gdp ln_grscapform edusecschlenrollgross c.ln_pop##c.ln_infastructureelecpwrconsptn i.time i.countryname, r
+> obust
+i.time            _Itime_1960-2020    (naturally coded; _Itime_1960 omitted)
+i.countryname     _Icountryna_1-219   (_Icountryna_1 for co~me==Afghanistan omitted)
+note: _Itime_1961 omitted because of collinearity
+note: _Itime_1962 omitted because of collinearity
+note: _Itime_1963 omitted because of collinearity
+note: _Itime_1964 omitted because of collinearity
+note: _Itime_1965 omitted because of collinearity
+note: _Itime_1966 omitted because of collinearity
+note: _Itime_1967 omitted because of collinearity
+note: _Itime_1968 omitted because of collinearity
+note: _Itime_1969 omitted because of collinearity
+note: _Itime_2014 omitted because of collinearity
+note: _Itime_2015 omitted because of collinearity
+note: _Itime_2016 omitted because of collinearity
+note: _Itime_2017 omitted because of collinearity
+note: _Itime_2018 omitted because of collinearity
+note: _Itime_2019 omitted because of collinearity
+note: _Itime_2020 omitted because of collinearity
+note: _Icountryna_4 omitted because of collinearity
+note: _Icountryna_5 omitted because of collinearity
+note: _Icountryna_7 omitted because of collinearity
+note: _Icountryna_10 omitted because of collinearity
+note: _Icountryna_14 omitted because of collinearity
+note: _Icountryna_17 omitted because of collinearity
+note: _Icountryna_20 omitted because of collinearity
+note: _Icountryna_22 omitted because of collinearity
+note: _Icountryna_23 omitted because of collinearity
+note: _Icountryna_25 omitted because of collinearity
+note: _Icountryna_28 omitted because of collinearity
+note: _Icountryna_31 omitted because of collinearity
+note: _Icountryna_32 omitted because of collinearity
+note: _Icountryna_33 omitted because of collinearity
+note: _Icountryna_37 omitted because of collinearity
+note: _Icountryna_38 omitted because of collinearity
+note: _Icountryna_39 omitted because of collinearity
+note: _Icountryna_40 omitted because of collinearity
+note: _Icountryna_44 omitted because of collinearity
+note: _Icountryna_51 omitted because of collinearity
+note: _Icountryna_54 omitted because of collinearity
+note: _Icountryna_56 omitted because of collinearity
+note: _Icountryna_57 omitted because of collinearity
+note: _Icountryna_62 omitted because of collinearity
+note: _Icountryna_65 omitted because of collinearity
+note: _Icountryna_67 omitted because of collinearity
+note: _Icountryna_68 omitted because of collinearity
+note: _Icountryna_71 omitted because of collinearity
+note: _Icountryna_73 omitted because of collinearity
+note: _Icountryna_77 omitted because of collinearity
+note: _Icountryna_79 omitted because of collinearity
+note: _Icountryna_80 omitted because of collinearity
+note: _Icountryna_81 omitted because of collinearity
+note: _Icountryna_83 omitted because of collinearity
+note: _Icountryna_84 omitted because of collinearity
+note: _Icountryna_85 omitted because of collinearity
+note: _Icountryna_86 omitted because of collinearity
+note: _Icountryna_96 omitted because of collinearity
+note: _Icountryna_100 omitted because of collinearity
+note: _Icountryna_104 omitted because of collinearity
+note: _Icountryna_105 omitted because of collinearity
+note: _Icountryna_107 omitted because of collinearity
+note: _Icountryna_110 omitted because of collinearity
+note: _Icountryna_111 omitted because of collinearity
+note: _Icountryna_113 omitted because of collinearity
+note: _Icountryna_114 omitted because of collinearity
+note: _Icountryna_115 omitted because of collinearity
+note: _Icountryna_117 omitted because of collinearity
+note: _Icountryna_120 omitted because of collinearity
+note: _Icountryna_121 omitted because of collinearity
+note: _Icountryna_122 omitted because of collinearity
+note: _Icountryna_124 omitted because of collinearity
+note: _Icountryna_125 omitted because of collinearity
+note: _Icountryna_127 omitted because of collinearity
+note: _Icountryna_128 omitted because of collinearity
+note: _Icountryna_131 omitted because of collinearity
+note: _Icountryna_133 omitted because of collinearity
+note: _Icountryna_140 omitted because of collinearity
+note: _Icountryna_143 omitted because of collinearity
+note: _Icountryna_149 omitted because of collinearity
+note: _Icountryna_153 omitted because of collinearity
+note: _Icountryna_155 omitted because of collinearity
+note: _Icountryna_161 omitted because of collinearity
+note: _Icountryna_165 omitted because of collinearity
+note: _Icountryna_166 omitted because of collinearity
+note: _Icountryna_167 omitted because of collinearity
+note: _Icountryna_168 omitted because of collinearity
+note: _Icountryna_172 omitted because of collinearity
+note: _Icountryna_173 omitted because of collinearity
+note: _Icountryna_174 omitted because of collinearity
+note: _Icountryna_175 omitted because of collinearity
+note: _Icountryna_178 omitted because of collinearity
+note: _Icountryna_179 omitted because of collinearity
+note: _Icountryna_181 omitted because of collinearity
+note: _Icountryna_184 omitted because of collinearity
+note: _Icountryna_185 omitted because of collinearity
+note: _Icountryna_186 omitted because of collinearity
+note: _Icountryna_187 omitted because of collinearity
+note: _Icountryna_196 omitted because of collinearity
+note: _Icountryna_198 omitted because of collinearity
+note: _Icountryna_199 omitted because of collinearity
+note: _Icountryna_202 omitted because of collinearity
+note: _Icountryna_203 omitted because of collinearity
+note: _Icountryna_204 omitted because of collinearity
+note: _Icountryna_205 omitted because of collinearity
+note: _Icountryna_207 omitted because of collinearity
+note: _Icountryna_212 omitted because of collinearity
+note: _Icountryna_215 omitted because of collinearity
+note: _Icountryna_216 omitted because of collinearity
+note: _Icountryna_217 omitted because of collinearity
+note: _Icountryna_218 omitted because of collinearity
+note: _Icountryna_219 omitted because of collinearity
+
+Linear regression                               Number of obs     =      3,665
+                                                F(175, 3489)      =    7196.71
+                                                Prob > F          =     0.0000
+                                                R-squared         =     0.9942
+                                                Root MSE          =     .15508
+
+-----------------------------------------------------------------------------------------------------------
+                                          |               Robust
+                                   ln_gdp |      Coef.   Std. Err.      t    P>|t|     [95% Conf. Interval]
+------------------------------------------+----------------------------------------------------------------
+                            ln_grscapform |   .5030022    .015179    33.14   0.000     .4732416    .5327628
+                    edusecschlenrollgross |   .0008701   .0003076     2.83   0.005     .0002669    .0014732
+                                   ln_pop |  -.0259334   .0334015    -0.78   0.438    -.0914218    .0395549
+           ln_infastructureelecpwrconsptn |   .3730933   .0635855     5.87   0.000     .2484248    .4977618
+                                          |
+c.ln_pop#c.ln_infastructureelecpwrconsptn |  -.0143118   .0037187    -3.85   0.000    -.0216028   -.0070207
+                                          |
+                              _Itime_1961 |          0  (omitted)
+                              _Itime_1962 |          0  (omitted)
+                              _Itime_1963 |          0  (omitted)
+                              _Itime_1964 |          0  (omitted)
+                              _Itime_1965 |          0  (omitted)
+                              _Itime_1966 |          0  (omitted)
+                              _Itime_1967 |          0  (omitted)
+                              _Itime_1968 |          0  (omitted)
+                              _Itime_1969 |          0  (omitted)
+                              _Itime_1970 |  -1.645421   .0565744   -29.08   0.000    -1.756343   -1.534498
+                              _Itime_1971 |  -1.540161   .0508194   -30.31   0.000    -1.639799   -1.440522
+                              _Itime_1972 |  -1.478487   .0490126   -30.17   0.000    -1.574583   -1.382391
+                              _Itime_1973 |  -1.392688   .0476489   -29.23   0.000    -1.486111   -1.299266
+                              _Itime_1974 |  -1.332944   .0435123   -30.63   0.000    -1.418256   -1.247632
+                              _Itime_1975 |  -1.295989   .0405856   -31.93   0.000    -1.375563   -1.216415
+                              _Itime_1976 |  -1.247363    .040471   -30.82   0.000    -1.326712   -1.168013
+                              _Itime_1977 |  -1.212653   .0391943   -30.94   0.000    -1.289499   -1.135807
+                              _Itime_1978 |   -1.15445   .0384887   -29.99   0.000    -1.229912   -1.078987
+                              _Itime_1979 |   -1.05336   .0366339   -28.75   0.000    -1.125186   -.9815341
+                              _Itime_1980 |  -.9739847   .0342344   -28.45   0.000    -1.041106   -.9068631
+                              _Itime_1981 |   -.976546   .0337903   -28.90   0.000    -1.042797   -.9102954
+                              _Itime_1982 |    -.96152   .0341961   -28.12   0.000    -1.028566   -.8944737
+                              _Itime_1983 |  -.9394077   .0357823   -26.25   0.000    -1.009564   -.8692514
+                              _Itime_1984 |  -.9354536   .0356677   -26.23   0.000    -1.005385    -.865522
+                              _Itime_1985 |  -.9194108   .0364975   -25.19   0.000    -.9909694   -.8478522
+                              _Itime_1986 |  -.8745806   .0341667   -25.60   0.000    -.9415693    -.807592
+                              _Itime_1987 |  -.8112476   .0330785   -24.52   0.000    -.8761027   -.7463925
+                              _Itime_1988 |  -.7864603   .0328922   -23.91   0.000    -.8509503   -.7219704
+                              _Itime_1989 |  -.7849161   .0335195   -23.42   0.000     -.850636   -.7191962
+                              _Itime_1990 |  -.7086002   .0318297   -22.26   0.000     -.771007   -.6461934
+                              _Itime_1991 |  -.6637023    .032052   -20.71   0.000    -.7265449   -.6008596
+                              _Itime_1992 |  -.6497213    .030396   -21.38   0.000     -.709317   -.5901255
+                              _Itime_1993 |  -.6632753   .0306824   -21.62   0.000    -.7234326   -.6031179
+                              _Itime_1994 |  -.6216864   .0306689   -20.27   0.000    -.6818172   -.5615556
+                              _Itime_1995 |  -.5806133    .028558   -20.33   0.000    -.6366054   -.5246211
+                              _Itime_1996 |  -.5455921   .0266884   -20.44   0.000    -.5979186   -.4932657
+                              _Itime_1997 |  -.5656215   .0278354   -20.32   0.000    -.6201969   -.5110461
+                              _Itime_1998 |  -.5818506   .0266089   -21.87   0.000    -.6340212     -.52968
+                              _Itime_1999 |  -.5500047   .0275824   -19.94   0.000     -.604084   -.4959255
+                              _Itime_2000 |  -.5550668    .027029   -20.54   0.000    -.6080611   -.5020726
+                              _Itime_2001 |  -.5462091   .0273142   -20.00   0.000    -.5997625   -.4926557
+                              _Itime_2002 |  -.5025005    .025855   -19.44   0.000    -.5531929    -.451808
+                              _Itime_2003 |   -.438976   .0250592   -17.52   0.000    -.4881081   -.3898439
+                              _Itime_2004 |  -.3810665   .0239594   -15.90   0.000    -.4280423   -.3340907
+                              _Itime_2005 |  -.3333182   .0227646   -14.64   0.000    -.3779515   -.2886848
+                              _Itime_2006 |  -.2948078   .0217863   -13.53   0.000     -.337523   -.2520927
+                              _Itime_2007 |  -.2333684   .0216458   -10.78   0.000    -.2758081   -.1909286
+                              _Itime_2008 |  -.1655149   .0219846    -7.53   0.000    -.2086189   -.1224109
+                              _Itime_2009 |  -.1266964   .0219613    -5.77   0.000    -.1697546   -.0836381
+                              _Itime_2010 |  -.0960949   .0226136    -4.25   0.000    -.1404321   -.0517577
+                              _Itime_2011 |  -.0506473   .0222927    -2.27   0.023    -.0943554   -.0069392
+                              _Itime_2012 |   -.039904   .0228898    -1.74   0.081    -.0847826    .0049747
+                              _Itime_2013 |  -.0124711   .0235182    -0.53   0.596    -.0585819    .0336397
+                              _Itime_2014 |          0  (omitted)
+                              _Itime_2015 |          0  (omitted)
+                              _Itime_2016 |          0  (omitted)
+                              _Itime_2017 |          0  (omitted)
+                              _Itime_2018 |          0  (omitted)
+                              _Itime_2019 |          0  (omitted)
+                              _Itime_2020 |          0  (omitted)
+                            _Icountryna_2 |  -1.046343   .0503468   -20.78   0.000    -1.145055   -.9476307
+                            _Icountryna_3 |   .7112556   .0641739    11.08   0.000     .5854333    .8370778
+                            _Icountryna_4 |          0  (omitted)
+                            _Icountryna_5 |          0  (omitted)
+                            _Icountryna_6 |    .334306   .1254468     2.66   0.008     .0883494    .5802626
+                            _Icountryna_7 |          0  (omitted)
+                            _Icountryna_8 |   1.361661   .0641932    21.21   0.000     1.235801    1.487521
+                            _Icountryna_9 |  -1.215576   .0792566   -15.34   0.000     -1.37097   -1.060182
+                           _Icountryna_10 |          0  (omitted)
+                           _Icountryna_11 |   1.216584    .060169    20.22   0.000     1.098614    1.334554
+                           _Icountryna_12 |   .8098318   .0526708    15.38   0.000     .7065631    .9131005
+                           _Icountryna_13 |  -.6472584   .2085964    -3.10   0.002    -1.056242   -.2382752
+                           _Icountryna_14 |          0  (omitted)
+                           _Icountryna_15 |   -1.29258   .1094978   -11.80   0.000    -1.507267   -1.077894
+                           _Icountryna_16 |   1.164686   .1061893    10.97   0.000     .9564871    1.372886
+                           _Icountryna_17 |          0  (omitted)
+                           _Icountryna_18 |  -.3005311   .0406012    -7.40   0.000    -.3801356   -.2209266
+                           _Icountryna_19 |   .9928524   .0544434    18.24   0.000     .8861083    1.099597
+                           _Icountryna_20 |          0  (omitted)
+                           _Icountryna_21 |  -.2059307   .0537665    -3.83   0.000    -.3113477   -.1005138
+                           _Icountryna_22 |          0  (omitted)
+                           _Icountryna_23 |          0  (omitted)
+                           _Icountryna_24 |  -.1518143   .0370012    -4.10   0.000    -.2243605    -.079268
+                           _Icountryna_25 |          0  (omitted)
+                           _Icountryna_26 |  -1.025558    .066793   -15.35   0.000    -1.156515   -.8946008
+                           _Icountryna_27 |   2.132659   .1050402    20.30   0.000     1.926713    2.338606
+                           _Icountryna_28 |          0  (omitted)
+                           _Icountryna_29 |   -1.33043   .1264666   -10.52   0.000    -1.578386   -1.082474
+                           _Icountryna_30 |  -.1414289   .0562805    -2.51   0.012     -.251775   -.0310829
+                           _Icountryna_31 |          0  (omitted)
+                           _Icountryna_32 |          0  (omitted)
+                           _Icountryna_33 |          0  (omitted)
+                           _Icountryna_34 |  -.1448174   .0603028    -2.40   0.016    -.2630498   -.0265849
+                           _Icountryna_35 |   .1647788   .0451755     3.65   0.000     .0762057    .2533519
+                           _Icountryna_36 |   1.612153   .0633033    25.47   0.000     1.488038    1.736269
+                           _Icountryna_37 |          0  (omitted)
+                           _Icountryna_38 |          0  (omitted)
+                           _Icountryna_39 |          0  (omitted)
+                           _Icountryna_40 |          0  (omitted)
+                           _Icountryna_41 |   .6788565   .0503738    13.48   0.000     .5800914    .7776217
+                           _Icountryna_42 |   2.296113   .1586789    14.47   0.000        1.985    2.607226
+                           _Icountryna_43 |   1.024835   .0590689    17.35   0.000     .9090222    1.140648
+                           _Icountryna_44 |          0  (omitted)
+                           _Icountryna_45 |    .362088   .0864404     4.19   0.000     .1926092    .5315668
+                           _Icountryna_46 |  -.7365883   .0643123   -11.45   0.000    -.8626819   -.6104947
+                           _Icountryna_47 |  -.3910604   .0503271    -7.77   0.000     -.489734   -.2923868
+                           _Icountryna_48 |   .3265453   .0524455     6.23   0.000     .2237183    .4293722
+                           _Icountryna_49 |  -.1388997   .0480428    -2.89   0.004    -.2330946   -.0447048
+                           _Icountryna_50 |    .565435   .0426553    13.26   0.000     .4818032    .6490668
+                           _Icountryna_51 |          0  (omitted)
+                           _Icountryna_52 |  -.9702164   .0918972   -10.56   0.000    -1.150394   -.7900386
+                           _Icountryna_53 |    .301566   .0461209     6.54   0.000     .2111393    .3919926
+                           _Icountryna_54 |          0  (omitted)
+                           _Icountryna_55 |   .7577212   .0552131    13.72   0.000     .6494679    .8659745
+                           _Icountryna_56 |          0  (omitted)
+                           _Icountryna_57 |          0  (omitted)
+                           _Icountryna_58 |   .0340747   .0377079     0.90   0.366     -.039857    .1080065
+                           _Icountryna_59 |   .3519991       .047     7.49   0.000     .2598488    .4441495
+                           _Icountryna_60 |   .9711051   .0745764    13.02   0.000     .8248872    1.117323
+                           _Icountryna_61 |  -.1563966   .0406588    -3.85   0.000     -.236114   -.0766792
+                           _Icountryna_62 |          0  (omitted)
+                           _Icountryna_63 |   -1.27761   .0788085   -16.21   0.000    -1.432125   -1.123095
+                           _Icountryna_64 |  -1.123157    .077883   -14.42   0.000    -1.275858   -.9704562
+                           _Icountryna_65 |          0  (omitted)
+                           _Icountryna_66 |   .2839582   .0950227     2.99   0.003     .0976525     .470264
+                           _Icountryna_67 |          0  (omitted)
+                           _Icountryna_68 |          0  (omitted)
+                           _Icountryna_69 |    .428694   .0566273     7.57   0.000     .3176681    .5397199
+                           _Icountryna_70 |   2.167772   .0842142    25.74   0.000     2.002658    2.332886
+                           _Icountryna_71 |          0  (omitted)
+                           _Icountryna_72 |  -.9229629   .0751567   -12.28   0.000    -1.070318   -.7756072
+                           _Icountryna_73 |          0  (omitted)
+                           _Icountryna_74 |  -.8747631   .0897644    -9.75   0.000    -1.050759    -.698767
+                           _Icountryna_75 |   2.363926   .0917206    25.77   0.000     2.184094    2.543757
+                           _Icountryna_76 |   .1725781   .0735138     2.35   0.019     .0284437    .3167126
+                           _Icountryna_77 |          0  (omitted)
+                           _Icountryna_78 |   .7384922   .0483228    15.28   0.000     .6437484    .8332361
+                           _Icountryna_79 |          0  (omitted)
+                           _Icountryna_80 |          0  (omitted)
+                           _Icountryna_81 |          0  (omitted)
+                           _Icountryna_82 |   .3851768   .0419222     9.19   0.000     .3029822    .4673714
+                           _Icountryna_83 |          0  (omitted)
+                           _Icountryna_84 |          0  (omitted)
+                           _Icountryna_85 |          0  (omitted)
+                           _Icountryna_86 |          0  (omitted)
+                           _Icountryna_87 |  -.2873544    .064469    -4.46   0.000    -.4137552   -.1609537
+                           _Icountryna_88 |   .4538476   .0527907     8.60   0.000     .3503438    .5573514
+                           _Icountryna_89 |   .3454481   .0422829     8.17   0.000     .2625465    .4283497
+                           _Icountryna_90 |  -1.495853   .1367512   -10.94   0.000    -1.763973   -1.227733
+                           _Icountryna_91 |   2.255223   .1510042    14.93   0.000     1.959158    2.551289
+                           _Icountryna_92 |    1.64883    .112233    14.69   0.000     1.428781    1.868878
+                           _Icountryna_93 |   1.053953   .0840812    12.53   0.000     .8890998    1.218806
+                           _Icountryna_94 |   .7846797   .2388086     3.29   0.001     .3164609    1.252898
+                           _Icountryna_95 |    .315411   .0593531     5.31   0.000     .1990406    .4317814
+                           _Icountryna_96 |          0  (omitted)
+                           _Icountryna_97 |   .4447918   .0516918     8.60   0.000     .3434426    .5461409
+                           _Icountryna_98 |   2.118904   .0821004    25.81   0.000     1.957934    2.279874
+                           _Icountryna_99 |   -.635364   .0601617   -10.56   0.000    -.7533198   -.5174082
+                          _Icountryna_100 |          0  (omitted)
+                          _Icountryna_101 |  -.5424072   .0485085   -11.18   0.000    -.6375151   -.4472992
+                          _Icountryna_102 |   .2184967   .0720724     3.03   0.002     .0771883    .3598051
+                          _Icountryna_103 |   .3584228   .0566211     6.33   0.000     .2474091    .4694366
+                          _Icountryna_104 |          0  (omitted)
+                          _Icountryna_105 |          0  (omitted)
+                          _Icountryna_106 |   1.296859   .0759552    17.07   0.000     1.147938     1.44578
+                          _Icountryna_107 |          0  (omitted)
+                          _Icountryna_108 |   .0433064   .0769318     0.56   0.574    -.1075294    .1941422
+                          _Icountryna_109 |  -1.215431   .0585363   -20.76   0.000      -1.3302   -1.100662
+                          _Icountryna_110 |          0  (omitted)
+                          _Icountryna_111 |          0  (omitted)
+                          _Icountryna_112 |  -.7486355   .0595306   -12.58   0.000    -.8653539   -.6319171
+                          _Icountryna_113 |          0  (omitted)
+                          _Icountryna_114 |          0  (omitted)
+                          _Icountryna_115 |          0  (omitted)
+                          _Icountryna_116 |   .1084762   .1105389     0.98   0.326    -.1082512    .3252036
+                          _Icountryna_117 |          0  (omitted)
+                          _Icountryna_118 |  -.4320566    .056686    -7.62   0.000    -.5431976   -.3209156
+                          _Icountryna_119 |  -.8489108   .1181253    -7.19   0.000    -1.080513   -.6173091
+                          _Icountryna_120 |          0  (omitted)
+                          _Icountryna_121 |          0  (omitted)
+                          _Icountryna_122 |          0  (omitted)
+                          _Icountryna_123 |   .6415811   .0503886    12.73   0.000      .542787    .7403752
+                          _Icountryna_124 |          0  (omitted)
+                          _Icountryna_125 |          0  (omitted)
+                          _Icountryna_126 |  -1.491962   .1049873   -14.21   0.000    -1.697804   -1.286119
+                          _Icountryna_127 |          0  (omitted)
+                          _Icountryna_128 |          0  (omitted)
+                          _Icountryna_129 |  -1.061037   .0678158   -15.65   0.000    -1.193999    -.928074
+                          _Icountryna_130 |   1.851102   .0870197    21.27   0.000     1.680487    2.021717
+                          _Icountryna_131 |          0  (omitted)
+                          _Icountryna_132 |  -1.428691   .0669472   -21.34   0.000     -1.55995   -1.297431
+                          _Icountryna_133 |          0  (omitted)
+                          _Icountryna_134 |  -1.534346   .0621017   -24.71   0.000    -1.656105   -1.412587
+                          _Icountryna_135 |  -1.897399   .1067125   -17.78   0.000    -2.106624   -1.688173
+                          _Icountryna_136 |   .5786151   .0587423     9.85   0.000     .4634424    .6937878
+                          _Icountryna_137 |  -.4524206   .0596128    -7.59   0.000    -.5693002   -.3355411
+                          _Icountryna_138 |   .4989085   .0868286     5.75   0.000     .3286684    .6691485
+                          _Icountryna_139 |  -.8875965   .0619611   -14.33   0.000     -1.00908   -.7661129
+                          _Icountryna_140 |          0  (omitted)
+                          _Icountryna_141 |   -.100519   .0670381    -1.50   0.134    -.2319568    .0309189
+                          _Icountryna_142 |   1.364067   .0574321    23.75   0.000     1.251463    1.476671
+                          _Icountryna_143 |          0  (omitted)
+                          _Icountryna_144 |   .1231351   .0564333     2.18   0.029     .0124895    .2337807
+                          _Icountryna_145 |  -.5657365   .0603271    -9.38   0.000    -.6840164   -.4474566
+                          _Icountryna_146 |  -.3048301   .0670642    -4.55   0.000    -.4363191   -.1733411
+                          _Icountryna_147 |   1.392134   .1282809    10.85   0.000     1.140621    1.643647
+                          _Icountryna_148 |  -1.105367   .0684266   -16.15   0.000    -1.239527   -.9712064
+                          _Icountryna_149 |          0  (omitted)
+                          _Icountryna_150 |   .4041531   .0653782     6.18   0.000     .2759697    .5323365
+                          _Icountryna_151 |  -.3416181   .0625596    -5.46   0.000    -.4642752   -.2189609
+                          _Icountryna_152 |   1.286266   .0876885    14.67   0.000      1.11434    1.458192
+                          _Icountryna_153 |          0  (omitted)
+                          _Icountryna_154 |   -.522795   .0568027    -9.20   0.000     -.634165   -.4114251
+                          _Icountryna_155 |          0  (omitted)
+                          _Icountryna_156 |  -.2868276   .0396323    -7.24   0.000    -.3645325   -.2091227
+                          _Icountryna_157 |   .6876098   .0537994    12.78   0.000     .5821283    .7930912
+                          _Icountryna_158 |   1.040636   .0755296    13.78   0.000     .8925494    1.188723
+                          _Icountryna_159 |    1.18255   .0589503    20.06   0.000     1.066969     1.29813
+                          _Icountryna_160 |   .6696921   .0456694    14.66   0.000     .5801506    .7592336
+                          _Icountryna_161 |          0  (omitted)
+                          _Icountryna_162 |  -.9873336   .1469368    -6.72   0.000    -1.275424   -.6992427
+                          _Icountryna_163 |   .4458283   .0498688     8.94   0.000     .3480533    .5436033
+                          _Icountryna_164 |   1.799325   .0949349    18.95   0.000     1.613192    1.985459
+                          _Icountryna_165 |          0  (omitted)
+                          _Icountryna_166 |          0  (omitted)
+                          _Icountryna_167 |          0  (omitted)
+                          _Icountryna_168 |          0  (omitted)
+                          _Icountryna_169 |   1.079242   .1018454    10.60   0.000      .879559    1.278924
+                          _Icountryna_170 |   .0145555   .0558369     0.26   0.794    -.0949208    .1240318
+                          _Icountryna_171 |  -.1749736   .0525197    -3.33   0.001    -.2779461   -.0720012
+                          _Icountryna_172 |          0  (omitted)
+                          _Icountryna_173 |          0  (omitted)
+                          _Icountryna_174 |          0  (omitted)
+                          _Icountryna_175 |          0  (omitted)
+                          _Icountryna_176 |  -.0963029   .0510538    -1.89   0.059    -.1964013    .0037954
+                          _Icountryna_177 |  -.4804514   .0672164    -7.15   0.000    -.6122388    -.348664
+                          _Icountryna_178 |          0  (omitted)
+                          _Icountryna_179 |          0  (omitted)
+                          _Icountryna_180 |   1.130925     .05853    19.32   0.000     1.016168    1.245681
+                          _Icountryna_181 |          0  (omitted)
+                          _Icountryna_182 |    1.67417    .071431    23.44   0.000      1.53412    1.814221
+                          _Icountryna_183 |    .176088    .065177     2.70   0.007     .0482992    .3038768
+                          _Icountryna_184 |          0  (omitted)
+                          _Icountryna_185 |          0  (omitted)
+                          _Icountryna_186 |          0  (omitted)
+                          _Icountryna_187 |          0  (omitted)
+                          _Icountryna_188 |   .4629796   .0741521     6.24   0.000     .3175937    .6083656
+                          _Icountryna_189 |  -2.070991   .1024266   -20.22   0.000    -2.271813   -1.870168
+                          _Icountryna_190 |    .913283   .0553457    16.50   0.000     .8047698    1.021796
+                          _Icountryna_191 |   .9447577   .0577546    16.36   0.000     .8315214    1.057994
+                          _Icountryna_192 |   .2116287   .0458221     4.62   0.000     .1217879    .3014694
+                          _Icountryna_193 |  -1.251521   .0627682   -19.94   0.000    -1.374587   -1.128455
+                          _Icountryna_194 |   .0823887   .0844488     0.98   0.329    -.0831853    .2479628
+                          _Icountryna_195 |   1.044598   .0718187    14.54   0.000     .9037867    1.185409
+                          _Icountryna_196 |          0  (omitted)
+                          _Icountryna_197 |  -.7471777   .0522205   -14.31   0.000    -.8495635   -.6447918
+                          _Icountryna_198 |          0  (omitted)
+                          _Icountryna_199 |          0  (omitted)
+                          _Icountryna_200 |   .0219459   .0370436     0.59   0.554    -.0506834    .0945752
+                          _Icountryna_201 |   1.472799   .0751581    19.60   0.000     1.325441    1.620157
+                          _Icountryna_202 |          0  (omitted)
+                          _Icountryna_203 |          0  (omitted)
+                          _Icountryna_204 |          0  (omitted)
+                          _Icountryna_205 |          0  (omitted)
+                          _Icountryna_206 |   .5579712   .0611872     9.12   0.000     .4380049    .6779374
+                          _Icountryna_207 |          0  (omitted)
+                          _Icountryna_208 |   2.196782   .0821739    26.73   0.000     2.035668    2.357895
+                          _Icountryna_209 |   3.201896   .1240582    25.81   0.000     2.958661     3.44513
+                          _Icountryna_210 |  -.1269469   .0510965    -2.48   0.013    -.2271289    -.026765
+                          _Icountryna_211 |  -.1051356   .0650292    -1.62   0.106    -.2326347    .0223636
+                          _Icountryna_212 |          0  (omitted)
+                          _Icountryna_213 |    .846733   .0538065    15.74   0.000     .7412377    .9522283
+                          _Icountryna_214 |   .5281512   .0775966     6.81   0.000     .3760118    .6802905
+                          _Icountryna_215 |          0  (omitted)
+                          _Icountryna_216 |          0  (omitted)
+                          _Icountryna_217 |          0  (omitted)
+                          _Icountryna_218 |          0  (omitted)
+                          _Icountryna_219 |          0  (omitted)
+                                    _cons |   12.39309   .6295468    19.69   0.000     11.15878    13.62741
+-----------------------------------------------------------------------------------------------------------
+
+. vif
+
+    Variable |       VIF       1/VIF  
+-------------+----------------------
+ln_grscapf~m |     30.77    0.032501
+edusecschl~s |     14.16    0.070619
+      ln_pop |    303.10    0.003299
+ln_infastr~n |    844.27    0.001184
+    c.ln_pop#|
+          c. |
+ln_infastr~n |    798.40    0.001253
+ _Itime_1970 |      1.19    0.838442
+ _Itime_1971 |      3.86    0.259199
+ _Itime_1972 |      3.63    0.275831
+ _Itime_1973 |      3.36    0.297545
+ _Itime_1974 |      3.13    0.319528
+ _Itime_1975 |      3.08    0.324341
+ _Itime_1976 |      3.11    0.321649
+ _Itime_1977 |      2.92    0.342462
+ _Itime_1978 |      2.75    0.363331
+ _Itime_1979 |      2.70    0.369739
+ _Itime_1980 |      2.66    0.376237
+ _Itime_1981 |      2.63    0.380288
+ _Itime_1982 |      2.59    0.385907
+ _Itime_1983 |      2.68    0.373670
+ _Itime_1984 |      2.70    0.370099
+ _Itime_1985 |      2.56    0.390731
+ _Itime_1986 |      2.58    0.387094
+ _Itime_1987 |      2.44    0.409687
+ _Itime_1988 |      2.37    0.422003
+ _Itime_1989 |      2.27    0.439852
+ _Itime_1990 |      2.30    0.433976
+ _Itime_1991 |      2.36    0.424064
+ _Itime_1992 |      2.30    0.434897
+ _Itime_1993 |      2.38    0.420740
+ _Itime_1994 |      2.40    0.416328
+ _Itime_1995 |      2.32    0.431736
+ _Itime_1996 |      2.22    0.450128
+ _Itime_1997 |      2.01    0.497527
+ _Itime_1998 |      2.05    0.487412
+ _Itime_1999 |      2.45    0.408358
+ _Itime_2000 |      2.41    0.415619
+ _Itime_2001 |      2.35    0.425893
+ _Itime_2002 |      2.39    0.418498
+ _Itime_2003 |      2.22    0.450187
+ _Itime_2004 |      2.23    0.448419
+ _Itime_2005 |      2.20    0.454077
+ _Itime_2006 |      2.16    0.463197
+ _Itime_2007 |      2.14    0.466377
+ _Itime_2008 |      2.09    0.478900
+ _Itime_2009 |      2.07    0.483483
+ _Itime_2010 |      2.07    0.483665
+ _Itime_2011 |      2.07    0.484010
+ _Itime_2012 |      1.99    0.501689
+ _Itime_2013 |      1.96    0.510813
+_Icountry~_2 |      3.16    0.315968
+_Icountry~_3 |      3.91    0.255781
+_Icountry~_6 |      1.53    0.654999
+_Icountry~_8 |      4.25    0.235020
+_Icountry~_9 |      2.57    0.389067
+_Icountr~_11 |      1.64    0.610654
+_Icountr~_12 |      3.17    0.315473
+_Icountr~_13 |      1.31    0.765863
+_Icountr~_15 |     10.92    0.091599
+_Icountr~_16 |      7.71    0.129699
+_Icountr~_18 |      1.69    0.591759
+_Icountr~_19 |      3.95    0.253002
+_Icountr~_21 |      2.77    0.361562
+_Icountr~_24 |      1.85    0.539289
+_Icountr~_26 |      3.83    0.260886
+_Icountr~_27 |      2.93    0.341652
+_Icountr~_29 |      8.76    0.114154
+_Icountr~_30 |      2.55    0.392449
+_Icountr~_34 |      1.71    0.586174
+_Icountr~_35 |      2.79    0.358029
+_Icountr~_36 |      4.65    0.215071
+_Icountr~_41 |      2.64    0.379459
+_Icountr~_42 |     22.76    0.043940
+_Icountr~_43 |      4.14    0.241502
+_Icountr~_45 |      2.30    0.434852
+_Icountr~_46 |      3.30    0.302664
+_Icountr~_47 |      3.43    0.291747
+_Icountr~_48 |      1.70    0.589513
+_Icountr~_49 |      2.19    0.457516
+_Icountr~_50 |      2.64    0.378145
+_Icountr~_52 |      8.08    0.123797
+_Icountr~_53 |      2.16    0.462602
+_Icountr~_55 |      3.76    0.266086
+_Icountr~_58 |      2.02    0.494197
+_Icountr~_59 |      2.54    0.394336
+_Icountr~_60 |      5.49    0.182143
+_Icountr~_61 |      2.32    0.430197
+_Icountr~_63 |      2.68    0.372469
+_Icountr~_64 |      4.39    0.228031
+_Icountr~_66 |      1.41    0.708338
+_Icountr~_69 |      4.63    0.216045
+_Icountr~_70 |      7.43    0.134571
+_Icountr~_72 |      4.73    0.211306
+_Icountr~_74 |      2.23    0.447892
+_Icountr~_75 |      5.00    0.200080
+_Icountr~_76 |      2.27    0.439979
+_Icountr~_78 |      3.10    0.322154
+_Icountr~_82 |      2.37    0.421298
+_Icountr~_87 |      1.96    0.509085
+_Icountr~_88 |      2.67    0.373857
+_Icountr~_89 |      1.99    0.501589
+_Icountr~_90 |     20.17    0.049577
+_Icountr~_91 |     21.19    0.047200
+_Icountr~_92 |     12.71    0.078691
+_Icountr~_93 |      4.55    0.219885
+_Icountr~_94 |      1.11    0.902547
+_Icountr~_95 |      4.29    0.233160
+_Icountr~_97 |      3.44    0.290955
+_Icountr~_98 |      7.00    0.142908
+_Icountr~_99 |      3.40    0.293881
+_Icountr~101 |      2.75    0.363103
+_Icountr~102 |      1.57    0.638258
+_Icountr~103 |      3.14    0.318139
+_Icountr~106 |      5.72    0.174819
+_Icountr~108 |      6.34    0.157659
+_Icountr~109 |      2.27    0.440875
+_Icountr~112 |      3.06    0.326565
+_Icountr~116 |      1.22    0.818584
+_Icountr~118 |      2.59    0.386758
+_Icountr~119 |     14.61    0.068442
+_Icountr~123 |      3.18    0.314212
+_Icountr~126 |     13.91    0.071899
+_Icountr~129 |      5.71    0.175149
+_Icountr~130 |      8.11    0.123280
+_Icountr~132 |      2.62    0.382247
+_Icountr~134 |      2.74    0.364385
+_Icountr~135 |      3.23    0.309122
+_Icountr~136 |      3.76    0.265945
+_Icountr~137 |      2.07    0.482938
+_Icountr~138 |      1.49    0.671305
+_Icountr~139 |      2.77    0.361197
+_Icountr~141 |      3.80    0.263328
+_Icountr~142 |      4.04    0.247436
+_Icountr~144 |      4.81    0.207916
+_Icountr~145 |      2.55    0.392173
+_Icountr~146 |      2.21    0.451523
+_Icountr~147 |      6.80    0.146993
+_Icountr~148 |      3.22    0.310855
+_Icountr~150 |      5.42    0.184459
+_Icountr~151 |      4.87    0.205546
+_Icountr~152 |      7.39    0.135316
+_Icountr~154 |      3.80    0.263327
+_Icountr~156 |      2.81    0.356119
+_Icountr~157 |      3.63    0.275348
+_Icountr~158 |      6.25    0.160052
+_Icountr~159 |      2.63    0.380309
+_Icountr~160 |      2.73    0.365777
+_Icountr~162 |      4.65    0.215194
+_Icountr~163 |      2.21    0.451753
+_Icountr~164 |      5.30    0.188782
+_Icountr~169 |      1.23    0.810824
+_Icountr~170 |      2.45    0.408561
+_Icountr~171 |      1.71    0.583522
+_Icountr~176 |      2.26    0.442271
+_Icountr~177 |      4.10    0.244053
+_Icountr~180 |      2.70    0.369912
+_Icountr~182 |      5.83    0.171405
+_Icountr~183 |      2.75    0.363482
+_Icountr~188 |      2.41    0.415215
+_Icountr~189 |      2.36    0.423325
+_Icountr~190 |      4.10    0.243816
+_Icountr~191 |      3.35    0.298213
+_Icountr~192 |      2.32    0.430853
+_Icountr~193 |      1.89    0.528616
+_Icountr~194 |      1.94    0.516754
+_Icountr~195 |      5.63    0.177495
+_Icountr~197 |      3.10    0.322532
+_Icountr~200 |      2.48    0.402459
+_Icountr~201 |      5.70    0.175493
+_Icountr~206 |      2.72    0.367441
+_Icountr~208 |      7.18    0.139342
+_Icountr~209 |     14.56    0.068705
+_Icountr~210 |      3.77    0.265343
+_Icountr~211 |      1.94    0.515261
+_Icountr~213 |      3.02    0.331096
+_Icountr~214 |      1.31    0.761347
+-------------+----------------------
+    Mean VIF |     15.07
+
+. *Generate sequential categories for ordered logit regression
+. gen totalgdplevel = 0 if ln_gdp < 25.28873
+(5,175 missing values generated)
+
+. replace totalgdplevel = 1 if ln_gdp > 25.28873 & ln_gdp < 27.53569
+(1,422 real changes made)
+
+. replace totalgdplevel = 2 if ln_gdp > 27.53569
+(3,753 real changes made)
+
+. *These cutoffs were taken from the logged value of each country's cutoff in terms of income level. The 25.28873 is th
+> e cutoff for Ethiopia in 2019 for low income countries, the 27.53569 value is the cutoff for the Netherlands in 2019 
+> for middle income countries and any countries higher than the 27.53569 value were considered to be high income countr
+> ies. See Paper with references to cutoff ranges for total GDP levels.
+. *Ordered Logit Regression #1
+. ologit totalgdplevel ln_pop ln_grscapform edusecschlenrollgross ln_infastructureelecpwrconsptn, robust
+
+Iteration 0:   log pseudolikelihood = -2831.2663  
+Iteration 1:   log pseudolikelihood =  -1296.871  
+Iteration 2:   log pseudolikelihood = -514.85554  
+Iteration 3:   log pseudolikelihood = -281.54351  
+Iteration 4:   log pseudolikelihood = -246.55358  
+Iteration 5:   log pseudolikelihood =  -244.7093  
+Iteration 6:   log pseudolikelihood = -244.69906  
+Iteration 7:   log pseudolikelihood = -244.69906  
+
+Ordered logistic regression                     Number of obs     =      3,665
+                                                Wald chi2(4)      =     299.72
+                                                Prob > chi2       =     0.0000
+Log pseudolikelihood = -244.69906               Pseudo R2         =     0.9136
+
+------------------------------------------------------------------------------------------------
+                               |               Robust
+                 totalgdplevel |      Coef.   Std. Err.      z    P>|z|     [95% Conf. Interval]
+-------------------------------+----------------------------------------------------------------
+                        ln_pop |   1.476588   .2732454     5.40   0.000     .9410372    2.012139
+                 ln_grscapform |   8.060424   .5287065    15.25   0.000     7.024178     9.09667
+         edusecschlenrollgross |   .0228679   .0102029     2.24   0.025     .0028707    .0428652
+ln_infastructureelecpwrconsptn |   1.507764   .2366333     6.37   0.000     1.043971    1.971557
+-------------------------------+----------------------------------------------------------------
+                         /cut1 |   230.6909   13.68967                      203.8597    257.5222
+                         /cut2 |   252.0369    14.9024                      222.8287     281.245
+------------------------------------------------------------------------------------------------
+Note: 1712 observations completely determined.  Standard errors questionable.
+
+. *Ordered Logit Regression #1: Computation of Marginal Effects
+. margins, predict (outcome(0)) atmeans
+
+Adjusted predictions                            Number of obs     =      3,665
+Model VCE    : Robust
+
+Expression   : Pr(totalgdplevel==0), predict(outcome(0))
+at           : ln_pop          =    16.15609 (mean)
+               ln_grscapf~m    =    22.78488 (mean)
+               edusecschl~s    =    71.49276 (mean)
+               ln_infastr~n    =    7.249939 (mean)
+
+------------------------------------------------------------------------------
+             |            Delta-method
+             |     Margin   Std. Err.      z    P>|z|     [95% Conf. Interval]
+-------------+----------------------------------------------------------------
+       _cons |   .9999754   .0000158  6.3e+04   0.000     .9999445    1.000006
+------------------------------------------------------------------------------
+
+. margins, predict (outcome(1)) atmeans
+
+Adjusted predictions                            Number of obs     =      3,665
+Model VCE    : Robust
+
+Expression   : Pr(totalgdplevel==1), predict(outcome(1))
+at           : ln_pop          =    16.15609 (mean)
+               ln_grscapf~m    =    22.78488 (mean)
+               edusecschl~s    =    71.49276 (mean)
+               ln_infastr~n    =    7.249939 (mean)
+
+------------------------------------------------------------------------------
+             |            Delta-method
+             |     Margin   Std. Err.      z    P>|z|     [95% Conf. Interval]
+-------------+----------------------------------------------------------------
+       _cons |   .0000246   .0000158     1.56   0.119    -6.34e-06    .0000555
+------------------------------------------------------------------------------
+
+. margins, predict (outcome(2)) atmeans
+
+Adjusted predictions                            Number of obs     =      3,665
+Model VCE    : Robust
+
+Expression   : Pr(totalgdplevel==2), predict(outcome(2))
+at           : ln_pop          =    16.15609 (mean)
+               ln_grscapf~m    =    22.78488 (mean)
+               edusecschl~s    =    71.49276 (mean)
+               ln_infastr~n    =    7.249939 (mean)
+
+------------------------------------------------------------------------------
+             |            Delta-method
+             |     Margin   Std. Err.      z    P>|z|     [95% Conf. Interval]
+-------------+----------------------------------------------------------------
+       _cons |   1.31e-14   2.44e-14     0.54   0.592    -3.48e-14    6.10e-14
+------------------------------------------------------------------------------
+
+. *Ordered Logit Regression #2 w Time and Entity Fixed Effects and Computation of Marginal Effects
+. **xi: ologit totalgdplevel ln_pop ln_grscapform edusecschlenrollgross ln_infastructureelecpwrconsptn i.time i.country
+> name, robust
+. *ERROR: possibly due to computation of dummy variables which are then regressed against the coded logit term. The tab
+> les in the paper are reflective of when this code was run, however, the file did not allow me to include errors so th
+> e Error regressions are denoted with as **
+. **margins, predict (outcome(0)) atmeans
+. **margins, predict (outcome(1)) atmeans
+. **margins, predict (outcome(2)) atmeans
+. *ERROR returned 
+. *Ordered Logit Regression #3: OL regression w Interaction Term, NO time and fixed effects due to Error returned. 
+. ologit totalgdplevel ln_grscapform edusecschlenrollgross c.ln_pop##c.ln_infastructureelecpwrconsptn, robust
+
+Iteration 0:   log pseudolikelihood = -2831.2663  
+Iteration 1:   log pseudolikelihood = -1291.5781  
+Iteration 2:   log pseudolikelihood = -519.88559  
+Iteration 3:   log pseudolikelihood = -301.74363  
+Iteration 4:   log pseudolikelihood = -245.34388  
+Iteration 5:   log pseudolikelihood = -244.68103  
+Iteration 6:   log pseudolikelihood = -244.67334  
+Iteration 7:   log pseudolikelihood = -244.67334  
+
+Ordered logistic regression                     Number of obs     =      3,665
+                                                Wald chi2(5)      =     300.39
+                                                Prob > chi2       =     0.0000
+Log pseudolikelihood = -244.67334               Pseudo R2         =     0.9136
+
+-----------------------------------------------------------------------------------------------------------
+                                          |               Robust
+                            totalgdplevel |      Coef.   Std. Err.      z    P>|z|     [95% Conf. Interval]
+------------------------------------------+----------------------------------------------------------------
+                            ln_grscapform |   8.063082   .5305776    15.20   0.000     7.023169    9.102995
+                    edusecschlenrollgross |   .0225432   .0102301     2.20   0.028     .0024926    .0425938
+                                   ln_pop |   1.347773   .8382518     1.61   0.108    -.2951707    2.990716
+           ln_infastructureelecpwrconsptn |   1.223528   1.682669     0.73   0.467    -2.074444    4.521499
+                                          |
+c.ln_pop#c.ln_infastructureelecpwrconsptn |   .0166084   .0946974     0.18   0.861    -.1689951    .2022118
+------------------------------------------+----------------------------------------------------------------
+                                    /cut1 |    228.501   19.06805                      191.1283    265.8737
+                                    /cut2 |   249.8713   19.87284                      210.9212    288.8214
+-----------------------------------------------------------------------------------------------------------
+Note: 1713 observations completely determined.  Standard errors questionable.
+
+. *Compute Marginal Effects for OL#3
+. margins, predict (outcome(0)) atmeans
+
+Adjusted predictions                            Number of obs     =      3,665
+Model VCE    : Robust
+
+Expression   : Pr(totalgdplevel==0), predict(outcome(0))
+at           : ln_grscapf~m    =    22.78488 (mean)
+               edusecschl~s    =    71.49276 (mean)
+               ln_pop          =    16.15609 (mean)
+               ln_infastr~n    =    7.249939 (mean)
+
+------------------------------------------------------------------------------
+             |            Delta-method
+             |     Margin   Std. Err.      z    P>|z|     [95% Conf. Interval]
+-------------+----------------------------------------------------------------
+       _cons |   .9999746   .0000171  5.9e+04   0.000     .9999412    1.000008
+------------------------------------------------------------------------------
+
+. margins, predict (outcome(1)) atmeans
+
+Adjusted predictions                            Number of obs     =      3,665
+Model VCE    : Robust
+
+Expression   : Pr(totalgdplevel==1), predict(outcome(1))
+at           : ln_grscapf~m    =    22.78488 (mean)
+               edusecschl~s    =    71.49276 (mean)
+               ln_pop          =    16.15609 (mean)
+               ln_infastr~n    =    7.249939 (mean)
+
+------------------------------------------------------------------------------
+             |            Delta-method
+             |     Margin   Std. Err.      z    P>|z|     [95% Conf. Interval]
+-------------+----------------------------------------------------------------
+       _cons |   .0000254   .0000171     1.49   0.138    -8.11e-06    .0000588
+------------------------------------------------------------------------------
+
+. margins, predict (outcome(2)) atmeans
+
+Adjusted predictions                            Number of obs     =      3,665
+Model VCE    : Robust
+
+Expression   : Pr(totalgdplevel==2), predict(outcome(2))
+at           : ln_grscapf~m    =    22.78488 (mean)
+               edusecschl~s    =    71.49276 (mean)
+               ln_pop          =    16.15609 (mean)
+               ln_infastr~n    =    7.249939 (mean)
+
+------------------------------------------------------------------------------
+             |            Delta-method
+             |     Margin   Std. Err.      z    P>|z|     [95% Conf. Interval]
+-------------+----------------------------------------------------------------
+       _cons |   1.33e-14   2.46e-14     0.54   0.588    -3.49e-14    6.15e-14
+------------------------------------------------------------------------------
+
+. *Instrumental variable regression 
+. *Log instumental variable urban land area as expressed as a percent
+. gen ln_urbanlandarea = ln(urbanlandareasqkmaglndtotlurk2)
+(12,714 missing values generated)
+
+. ivreg ln_gdp ln_pop ln_grscapform edusecschlenrollgross (ln_infastructureelecpwrconsptn = ln_urbanlandarea), robust f
+> irst
+
+First-stage regressions
+-----------------------
+
+      Source |       SS           df       MS      Number of obs   =       238
+-------------+----------------------------------   F(4, 233)       =    428.53
+       Model |  474.991073         4  118.747768   Prob > F        =    0.0000
+    Residual |  64.5660477       233  .277107501   R-squared       =    0.8803
+-------------+----------------------------------   Adj R-squared   =    0.8783
+       Total |   539.55712       237  2.27661232   Root MSE        =    .52641
+
+---------------------------------------------------------------------------------------
+ln_infastructureele~n |      Coef.   Std. Err.      t    P>|t|     [95% Conf. Interval]
+----------------------+----------------------------------------------------------------
+               ln_pop |  -.9593245   .0544003   -17.63   0.000    -1.066504    -.852145
+        ln_grscapform |    .404929   .0395229    10.25   0.000      .327061    .4827969
+edusecschlenrollgross |   .0161306    .002106     7.66   0.000     .0119813    .0202799
+     ln_urbanlandarea |   .5552193   .0560357     9.91   0.000      .444818    .6656206
+                _cons |   7.369386   .5788449    12.73   0.000     6.228947    8.509825
+---------------------------------------------------------------------------------------
+
+
+Instrumental variables (2SLS) regression        Number of obs     =        238
+                                                F(4, 233)         =    2621.12
+                                                Prob > F          =     0.0000
+                                                R-squared         =     0.9824
+                                                Root MSE          =     .25743
+
+------------------------------------------------------------------------------------------------
+                               |               Robust
+                        ln_gdp |      Coef.   Std. Err.      t    P>|t|     [95% Conf. Interval]
+-------------------------------+----------------------------------------------------------------
+ln_infastructureelecpwrconsptn |   .1604792   .0491617     3.26   0.001      .063621    .2573374
+                        ln_pop |   .1364623   .0372903     3.66   0.000     .0629931    .2099314
+                 ln_grscapform |   .8375534   .0340207    24.62   0.000      .770526    .9045808
+         edusecschlenrollgross |  -.0005779   .0015385    -0.38   0.708    -.0036091    .0024533
+                         _cons |   1.875992   .2759981     6.80   0.000     1.332222    2.419763
+------------------------------------------------------------------------------------------------
+Instrumented:  ln_infastructureelecpwrconsptn
+Instruments:   ln_pop ln_grscapform edusecschlenrollgross ln_urbanlandarea
+------------------------------------------------------------------------------------------------
+
+. *End of regression analysis
+. 
+. log close
+      name:  <unnamed>
+       log:  C:\Users\Arjun\Desktop\RESEARCH PAPER.log
+  log type:  text
+ closed on:  17 Nov 2020, 00:34:38
+-----------------------------------------------------------------------------------------------------------------------
